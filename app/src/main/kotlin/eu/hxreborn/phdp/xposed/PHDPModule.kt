@@ -51,21 +51,12 @@ class PHDPModule : XposedModule() {
     override fun onHotReloaded(param: HotReloadedParam) {
         module = this
         Logger.attach(this)
-        try {
-            super.onHotReloaded(param)
-        } catch (e: Exception) {
-            log("hot reload unhook failed pkg=$SYSTEMUI_PACKAGE", e)
-            throw e
-        } catch (e: LinkageError) {
-            log("hot reload unhook failed pkg=$SYSTEMUI_PACKAGE", e)
-            throw e
-        }
+        super.onHotReloaded(param)
         val saved = param.savedInstanceState as? Map<*, *>
-        val context = saved?.get(SAVED_CONTEXT) as? Context
-        if (context == null) {
-            log("hot reload aborted pkg=$SYSTEMUI_PACKAGE reason=missing-state")
-            return
-        }
+        val context =
+            checkNotNull(saved?.get(SAVED_CONTEXT) as? Context) {
+                "hot reload aborted pkg=$SYSTEMUI_PACKAGE reason=missing-state"
+            }
         IndicatorState.init(this)
         SystemUIHook.rehook(context)
         log("hot reloaded v${BuildConfig.VERSION_NAME} origin=reload")
