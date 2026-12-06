@@ -5,11 +5,11 @@ import android.content.BroadcastReceiver
 import android.content.Context
 import android.content.Intent
 import android.content.IntentFilter
-import android.os.Build
 import android.os.Handler
 import android.os.Looper
 import android.os.PowerManager
 import android.view.View
+import androidx.core.content.ContextCompat
 import androidx.core.view.HapticFeedbackConstantsCompat
 import androidx.core.view.ViewCompat
 import eu.hxreborn.phdp.prefs.SettingsPush
@@ -344,22 +344,14 @@ object SystemUIHook {
             }
         settingsPushReceiver = receiver
         runCatching {
-            if (Build.VERSION.SDK_INT >= 33) {
-                context.registerReceiver(
-                    receiver,
-                    IntentFilter(SettingsPush.ACTION),
-                    SettingsPush.PERMISSION,
-                    null,
-                    Context.RECEIVER_EXPORTED,
-                )
-            } else {
-                context.registerReceiver(
-                    receiver,
-                    IntentFilter(SettingsPush.ACTION),
-                    SettingsPush.PERMISSION,
-                    null,
-                )
-            }
+            ContextCompat.registerReceiver(
+                context,
+                receiver,
+                IntentFilter(SettingsPush.ACTION),
+                SettingsPush.PERMISSION,
+                null,
+                ContextCompat.RECEIVER_EXPORTED,
+            )
             log("settings push receiver registered ctxPkg=${context.packageName}")
         }.onFailure { log("register failed pkg=$SYSTEMUI_PKG target=settings-push", it) }
     }

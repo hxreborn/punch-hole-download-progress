@@ -239,22 +239,16 @@ class SettingsViewModelImpl(
         private fun readModuleStatus(service: XposedService): ModuleStatus =
             runCatching {
                 val systemUi =
-                    when {
-                        SYSTEMUI !in service.scope -> {
-                            SystemUiHook.NOT_IN_SCOPE
-                        }
-
-                        service.apiVersion < XposedService.API_102 -> {
-                            SystemUiHook.IN_SCOPE
-                        }
-
-                        else -> {
-                            when (service.runningTargets.firstOrNull { it.processName == SYSTEMUI }?.state) {
-                                null -> SystemUiHook.NOT_LOADED
-                                HookedTarget.State.STALE -> SystemUiHook.OUTDATED
-                                HookedTarget.State.FAILED -> SystemUiHook.FAILED
-                                else -> SystemUiHook.RUNNING
-                            }
+                    if (SYSTEMUI !in service.scope) {
+                        SystemUiHook.NOT_IN_SCOPE
+                    } else if (service.apiVersion < XposedService.API_102) {
+                        SystemUiHook.IN_SCOPE
+                    } else {
+                        when (service.runningTargets.firstOrNull { it.processName == SYSTEMUI }?.state) {
+                            null -> SystemUiHook.NOT_LOADED
+                            HookedTarget.State.STALE -> SystemUiHook.OUTDATED
+                            HookedTarget.State.FAILED -> SystemUiHook.FAILED
+                            else -> SystemUiHook.RUNNING
                         }
                     }
                 ModuleStatus.Active(service.frameworkName, service.frameworkVersion, service.apiVersion, systemUi)

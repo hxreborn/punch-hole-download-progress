@@ -29,7 +29,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.LocalResources
 import androidx.compose.ui.res.stringArrayResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.tooling.preview.Preview
@@ -75,8 +75,8 @@ fun BehaviorScreen(
     val effectIntensityValues = stringArrayResource(R.array.effect_intensity_values).toList()
     val burnInHideEntries = stringArrayResource(R.array.burn_in_hide_entries).toList()
     val burnInHideValues = stringArrayResource(R.array.burn_in_hide_values).toList()
-    val context = LocalContext.current
-    val effectDescriptions = remember(context) { EffectCatalog.all.associate { it.id to context.getString(it.descRes) } }
+    val resources = LocalResources.current
+    val effectDescriptions = remember(resources) { EffectCatalog.all.associate { it.id to resources.getString(it.descRes) } }
     val effectOptions = EffectCatalog.byId(prefsState.finishStyle).options
 
     val listState = rememberLazyListState()

@@ -1,6 +1,7 @@
 package eu.hxreborn.phdp.xposed.hook
 
 import android.animation.ValueAnimator
+import android.annotation.SuppressLint
 import android.content.BroadcastReceiver
 import android.content.Context
 import android.content.Intent
@@ -63,6 +64,7 @@ object DuoDownloadPublisher {
             publish()
         }
 
+    @SuppressLint("UnspecifiedRegisterReceiverFlag")
     fun attach(context: Context) {
         this.context = context
         log(

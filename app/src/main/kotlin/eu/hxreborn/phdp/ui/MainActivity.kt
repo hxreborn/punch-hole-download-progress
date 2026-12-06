@@ -41,6 +41,7 @@ import eu.hxreborn.phdp.ui.theme.isDark
 import eu.hxreborn.phdp.util.HotReload
 import eu.hxreborn.phdp.util.RootUtils
 import io.github.libxposed.service.HotReloadResult
+import io.github.libxposed.service.XposedService
 import kotlinx.coroutines.launch
 
 private val LIGHT_NAV_SCRIM = Color.argb(0xe6, 0xFF, 0xFF, 0xFF)
@@ -172,7 +173,7 @@ class MainActivity : ComponentActivity() {
 
     private fun performHotReload() {
         val service = PHDPApp.from(this).service
-        if (service == null || !HotReload.isSupported(service)) {
+        if (service == null || service.apiVersion < XposedService.API_102) {
             Toast.makeText(this, R.string.reload_unsupported, Toast.LENGTH_LONG).show()
             return
         }

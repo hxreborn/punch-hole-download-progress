@@ -4,8 +4,6 @@ import io.github.libxposed.service.HotReloadResult
 import io.github.libxposed.service.XposedService
 
 object HotReload {
-    fun isSupported(service: XposedService): Boolean = service.apiVersion >= XposedService.API_102
-
     fun reload(
         service: XposedService,
         onResult: (String, HotReloadResult.Status) -> Unit,
