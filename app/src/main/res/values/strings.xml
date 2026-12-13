@@ -336,6 +336,9 @@
     <string name="pref_floating_nav_bar_summary">Use a compact floating bar instead of the full-width bar</string>
     <string name="pref_hide_nav_bar_on_scroll_title">Hide on scroll</string>
     <string name="pref_hide_nav_bar_on_scroll_summary">Slide the floating bar away while scrolling</string>
+    <string name="pref_simulate_button_title">Simulate button</string>
+    <string name="pref_simulate_button_summary">Tap to play the completion effect (hold for more options)</string>
+    <string name="simulate_fab_options">Show simulate options</string>
     <string name="pref_battery_saver_title">Battery saver mode</string>
     <string name="pref_battery_saver_summary">What the ring does in Battery Saver</string>
 

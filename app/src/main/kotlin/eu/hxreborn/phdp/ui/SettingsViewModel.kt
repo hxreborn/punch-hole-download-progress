@@ -33,6 +33,8 @@ abstract class SettingsViewModel : ViewModel() {
 
     abstract fun clearBackupEvent()
 
+    abstract val isSimulating: StateFlow<Boolean>
+
     abstract fun simulateSuccess(onFinished: () -> Unit = {})
 
     abstract fun simulateFailure(onFinished: () -> Unit = {})

@@ -22,6 +22,7 @@ import androidx.compose.material.icons.outlined.DarkMode
 import androidx.compose.material.icons.outlined.DonutLarge
 import androidx.compose.material.icons.outlined.Download
 import androidx.compose.material.icons.outlined.Info
+import androidx.compose.material.icons.outlined.PlayCircle
 import androidx.compose.material.icons.outlined.SwipeDown
 import androidx.compose.material.icons.outlined.Terminal
 import androidx.compose.material.icons.outlined.Upload
@@ -266,6 +267,23 @@ fun SystemScreen(
                                     }
                                 } else {
                                     null
+                                },
+                                {
+                                    TogglePreferenceWithIcon(
+                                        value = prefsState.simulateButton,
+                                        onValueChange = { viewModel.savePref(Prefs.simulateButton, it) },
+                                        icon = { Icon(Icons.Outlined.PlayCircle, contentDescription = null) },
+                                        title = {
+                                            Text(
+                                                stringResource(R.string.pref_simulate_button_title),
+                                            )
+                                        },
+                                        summary = {
+                                            Text(
+                                                stringResource(R.string.pref_simulate_button_summary),
+                                            )
+                                        },
+                                    )
                                 },
                             ),
                     )

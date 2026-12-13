@@ -284,6 +284,9 @@
     <string name="pref_floating_nav_bar_summary">Tam genişlikte çubuk yerine kompakt yüzen bir çubuk kullan</string>
     <string name="pref_hide_nav_bar_on_scroll_title">Kaydırmada gizle</string>
     <string name="pref_hide_nav_bar_on_scroll_summary">Kaydırma sırasında yüzen çubuğu kenara kaydır</string>
+    <string name="pref_simulate_button_title">Simülasyon düğmesi</string>
+    <string name="pref_simulate_button_summary">Tamamlanma efektini oynatmak için dokun (daha fazla seçenek için basılı tut)</string>
+    <string name="simulate_fab_options">Simülasyon seçeneklerini göster</string>
     <string name="pref_battery_saver_title">Pil tasarrufu modu</string>
     <string name="pref_battery_saver_summary">Pil Tasarrufu\'nda halkanın davranışı</string>
 

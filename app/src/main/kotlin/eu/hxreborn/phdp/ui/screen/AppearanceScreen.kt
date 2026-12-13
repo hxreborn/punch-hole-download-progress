@@ -972,6 +972,8 @@ internal class PreviewViewModel : SettingsViewModel() {
         // no-op preview stub
     }
 
+    override val isSimulating: StateFlow<Boolean> = MutableStateFlow(false).asStateFlow()
+
     override fun simulateSuccess(onFinished: () -> Unit) {
         // no-op preview stub
     }

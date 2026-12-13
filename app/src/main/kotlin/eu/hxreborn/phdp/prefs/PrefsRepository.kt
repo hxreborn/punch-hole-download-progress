@@ -317,6 +317,7 @@ class PrefsRepositoryImpl(
             useDynamicColor = Prefs.useDynamicColor.read(this),
             floatingNavBar = Prefs.floatingNavBar.read(this),
             hideNavBarOnScroll = Prefs.hideNavBarOnScroll.read(this),
+            simulateButton = Prefs.simulateButton.read(this),
             ringScaleLinked = Prefs.ringScaleLinked.read(this),
             ringScales = Prefs.ringScales.read(this),
             ringOffsets = Prefs.ringOffsets.read(this),

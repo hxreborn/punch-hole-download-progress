@@ -24,6 +24,7 @@ import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.SharingStarted.Companion.WhileSubscribed
 import kotlinx.coroutines.flow.StateFlow
+import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.launch
@@ -54,7 +55,9 @@ class SettingsViewModelImpl(
 
     override val backupEvent = MutableStateFlow<BackupEvent?>(null)
 
-    private val simulating = AtomicBoolean(false)
+    private val simulating = MutableStateFlow(false)
+
+    override val isSimulating: StateFlow<Boolean> = simulating.asStateFlow()
 
     private val app = PHDPApp.from(applicationContext)
 
@@ -216,9 +219,12 @@ class SettingsViewModelImpl(
                 steps()
                 onFinished()
             } finally {
-                savePref(Prefs.testProgress, -1)
-                savePref(Prefs.testError, false)
-                simulating.set(false)
+                try {
+                    savePref(Prefs.testProgress, -1)
+                    savePref(Prefs.testError, false)
+                } finally {
+                    simulating.value = false
+                }
             }
         }
     }

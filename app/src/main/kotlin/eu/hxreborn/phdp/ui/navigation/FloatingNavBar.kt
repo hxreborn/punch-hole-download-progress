@@ -42,6 +42,7 @@ import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.layout.Layout
 import androidx.compose.ui.layout.layout
 import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.platform.LocalLayoutDirection
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.clearAndSetSemantics
@@ -50,13 +51,45 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.rememberTextMeasurer
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.Constraints
+import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.dropUnlessResumed
+import eu.hxreborn.phdp.ui.component.simulateFabBesideShift
 import eu.hxreborn.phdp.ui.theme.Tokens
 import kotlin.math.abs
 import kotlin.math.min
 import kotlin.math.roundToInt
+
+private class FloatingBarLabels(
+    val labels: List<String>,
+    val style: TextStyle,
+    val widestPx: Int,
+)
+
+@Composable
+private fun rememberFloatingBarLabels(items: List<BottomNavItem>): FloatingBarLabels {
+    val labels = items.map { stringResource(it.titleRes) }
+    val style = MaterialTheme.typography.titleSmall.copy(fontWeight = FontWeight.Bold)
+    val textMeasurer = rememberTextMeasurer()
+    val density = LocalDensity.current
+    val widestPx =
+        remember(labels, style, density, textMeasurer) {
+            labels.maxOf { textMeasurer.measure(it, style).size.width }
+        }
+    return remember(labels, style, widestPx) { FloatingBarLabels(labels, style, widestPx) }
+}
+
+@Composable
+fun rememberFloatingBarFullWidth(items: List<BottomNavItem>): Dp {
+    val widestPx = rememberFloatingBarLabels(items).widestPx
+    return with(LocalDensity.current) {
+        val pillPx =
+            widestPx + Tokens.FloatingBarIconSize.roundToPx() + ButtonDefaults.IconSpacing.roundToPx() +
+                2 * Tokens.FloatingBarPillPadding.roundToPx()
+        (pillPx + Tokens.FloatingBarItemWidth.roundToPx() * items.lastIndex + 2 * Tokens.FloatingBarHorizontalPadding.roundToPx()).toDp()
+    }
+}
 
 @OptIn(ExperimentalMaterial3ExpressiveApi::class, ExperimentalMaterial3Api::class)
 @Composable
@@ -66,15 +99,14 @@ fun FloatingNavBar(
     onSelect: (BottomNavItem) -> Unit,
     modifier: Modifier = Modifier,
     scrollBehavior: FloatingToolbarScrollBehavior? = null,
+    fabBesideFraction: () -> Float,
 ) {
-    val labels = items.map { stringResource(it.titleRes) }
-    val labelStyle = MaterialTheme.typography.titleSmall.copy(fontWeight = FontWeight.Bold)
-    val textMeasurer = rememberTextMeasurer()
+    val barLabels = rememberFloatingBarLabels(items)
+    val labels = barLabels.labels
+    val labelStyle = barLabels.style
+    val widestLabelPx = barLabels.widestPx
     val density = LocalDensity.current
-    val widestLabelPx =
-        remember(labels, labelStyle, density, textMeasurer) {
-            labels.maxOf { textMeasurer.measure(it, labelStyle).size.width }
-        }
+    val layoutDirection = LocalLayoutDirection.current
 
     val lastIndex = items.lastIndex
     val currentIndex = items.indexOfFirst { it.key == selectedKey }.coerceAtLeast(0)
@@ -114,7 +146,14 @@ fun FloatingNavBar(
 
         HorizontalFloatingToolbar(
             expanded = true,
-            modifier = Modifier.padding(bottom = bottomOffset).height(Tokens.FloatingBarHeight),
+            modifier =
+                Modifier
+                    .padding(bottom = bottomOffset)
+                    .height(Tokens.FloatingBarHeight)
+                    .graphicsLayer {
+                        val direction = if (layoutDirection == LayoutDirection.Rtl) 1f else -1f
+                        translationX = direction * simulateFabBesideShift() * fabBesideFraction()
+                    },
             colors =
                 FloatingToolbarDefaults.standardFloatingToolbarColors(
                     toolbarContainerColor = colors.surfaceContainer,

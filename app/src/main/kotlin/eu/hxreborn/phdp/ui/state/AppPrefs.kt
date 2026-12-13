@@ -115,6 +115,7 @@ data class AppPrefs(
     val useDynamicColor: Boolean = Prefs.useDynamicColor.default,
     val floatingNavBar: Boolean = Prefs.floatingNavBar.default,
     val hideNavBarOnScroll: Boolean = Prefs.hideNavBarOnScroll.default,
+    val simulateButton: Boolean = Prefs.simulateButton.default,
     val ringScaleLinked: Boolean = Prefs.ringScaleLinked.default,
     val ringScales: FoldScales = FoldScales.DEFAULT,
     val ringOffsets: RotationOffsets = RotationOffsets.EMPTY,

@@ -620,6 +620,7 @@ fun BottomNav(
     modifier: Modifier = Modifier,
     floating: Boolean = false,
     scrollBehavior: FloatingToolbarScrollBehavior? = null,
+    fabBesideFraction: () -> Float,
 ) {
     val haptics = LocalHapticFeedback.current
     val animDuration = rememberScaledAnimDuration()
@@ -666,6 +667,7 @@ fun BottomNav(
             onSelect = selectTab,
             modifier = modifier,
             scrollBehavior = scrollBehavior,
+            fabBesideFraction = fabBesideFraction,
         )
         return
     }

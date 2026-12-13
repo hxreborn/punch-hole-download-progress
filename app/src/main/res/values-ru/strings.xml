@@ -284,6 +284,9 @@
     <string name="pref_floating_nav_bar_summary">Использовать компактную плавающую панель вместо панели во всю ширину</string>
     <string name="pref_hide_nav_bar_on_scroll_title">Скрыть при прокрутке</string>
     <string name="pref_hide_nav_bar_on_scroll_summary">Сдвигать плавающую панель за пределы экрана во время прокрутки</string>
+    <string name="pref_simulate_button_title">Кнопка имитации</string>
+    <string name="pref_simulate_button_summary">Нажмите, чтобы показать эффект завершения (удерживайте для других вариантов)</string>
+    <string name="simulate_fab_options">Показать варианты имитации</string>
     <string name="pref_battery_saver_title">Режим экономии заряда батареи</string>
     <string name="pref_battery_saver_summary">Поведение кольца в режиме энергосбережения</string>
 

@@ -117,6 +117,16 @@ object Tokens {
     val FloatingBarScreenMargin: Dp = 16.dp
     val FloatingBarBottomPadding: Dp = 24.dp
 
+    val SimulateFabSize: Dp = FloatingBarHeight
+    val SimulateFabIconSize: Dp = 24.dp
+    val SimulateFabOutlineWidth: Dp = 1.dp
+    val SimulateFabBesideGap: Dp = 8.dp
+    val SimulateFabAboveFloatingGap: Dp = 12.dp
+    val SimulateFabAboveFullGap: Dp = 16.dp
+    val SimulateFabEdgeMargin: Dp = 16.dp
+    const val SIMULATE_FAB_SCRIM_ALPHA: Float = 0.32f
+    const val SIMULATE_FAB_PRESSED_SCALE: Float = 0.92f
+
     val NavSlideDistance: Dp = 96.dp
 
     // Import/export result dialog

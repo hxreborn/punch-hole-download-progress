@@ -228,6 +228,9 @@
     <string name="pref_floating_nav_bar_summary">使用紧凑的悬浮导航栏，替代全宽导航栏</string>
     <string name="pref_hide_nav_bar_on_scroll_title">滚动时隐藏</string>
     <string name="pref_hide_nav_bar_on_scroll_summary">滚动时将悬浮导航栏滑出屏幕</string>
+    <string name="pref_simulate_button_title">模拟按钮</string>
+    <string name="pref_simulate_button_summary">点按播放完成效果（长按查看更多选项）</string>
+    <string name="simulate_fab_options">显示模拟选项</string>
     <string name="pref_battery_saver_title">省电模式</string>
     <string name="pref_battery_saver_summary">省电模式下进度环的表现</string>
     <string name="pref_debug_completion_title">测试完成效果</string>
