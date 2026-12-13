@@ -22,6 +22,7 @@ import eu.hxreborn.phdp.ui.navigation.BottomNav
 import eu.hxreborn.phdp.ui.navigation.MainNavDisplay
 import eu.hxreborn.phdp.ui.navigation.Screen
 import eu.hxreborn.phdp.ui.navigation.bottomNavItems
+import eu.hxreborn.phdp.ui.theme.Tokens
 
 sealed class MenuAction {
     data object RestartSystemUI : MenuAction()
@@ -62,7 +63,12 @@ fun PunchHoleProgressContent(
         modifier = if (scrollBehavior != null) modifier.nestedScroll(scrollBehavior) else modifier,
         contentWindowInsets = WindowInsets(0),
         bottomBar = {
-            Box(modifier = Modifier.graphicsLayer { translationY = size.height * slide }) {
+            Box(
+                modifier =
+                    Modifier.graphicsLayer {
+                        translationY = size.height * slide
+                    },
+            ) {
                 BottomNav(
                     backStack = backStack,
                     currentKey = currentKey,

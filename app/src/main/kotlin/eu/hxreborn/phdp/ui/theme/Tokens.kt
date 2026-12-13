@@ -107,7 +107,14 @@ object Tokens {
     val NavBarPillTopOffset: Dp = 14.dp
 
     // Navigation bar floating variant (FloatingNavBar)
-    val FloatingBarItemHeight: Dp = 56.dp
+    val FloatingBarHeight: Dp = 56.dp
+    val FloatingBarItemHeight: Dp = 40.dp
+    val FloatingBarItemWidth: Dp = 48.dp
+    val FloatingBarTouchHeight: Dp = 48.dp
+    val FloatingBarIconSize: Dp = 24.dp
+    val FloatingBarHorizontalPadding: Dp = 8.dp
+    val FloatingBarPillPadding: Dp = 16.dp
+    val FloatingBarScreenMargin: Dp = 16.dp
     val FloatingBarBottomPadding: Dp = 24.dp
 
     val NavSlideDistance: Dp = 96.dp
