@@ -80,7 +80,19 @@ object SystemUIHook {
                 }.getOrNull() ?: return
 
         val className = targetClass.simpleName
-        targetClass.declaredMethods.filter { it.name == "onNotificationPosted" }.forEach { method ->
+        val methods =
+            runCatching { targetClass.declaredMethods.filter { it.name == "onNotificationPosted" } }
+                .onFailure {
+                    log(
+                        "lookup failed pkg=$SYSTEMUI_PKG class=$className method=onNotificationPosted",
+                        it,
+                    )
+                }.getOrNull() ?: return
+        if (methods.isEmpty()) {
+            log("lookup failed pkg=$SYSTEMUI_PKG class=$className method=onNotificationPosted")
+            return
+        }
+        methods.forEach { method ->
             runHookCatching {
                 module.hook(method).intercept(notificationAddHooker)
             }.onSuccess {
