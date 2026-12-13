@@ -26,6 +26,7 @@ import androidx.compose.ui.graphics.Paint
 import androidx.compose.ui.graphics.Path
 import androidx.compose.ui.graphics.PathFillType
 import androidx.compose.ui.graphics.drawscope.drawIntoCanvas
+import androidx.compose.ui.graphics.graphicsLayer
 import androidx.graphics.shapes.Morph
 import eu.hxreborn.phdp.ui.util.rememberReducedMotion
 import kotlin.math.floor
@@ -86,7 +87,7 @@ fun MorphingLogo(
     }
     Box(
         modifier =
-            modifier.drawWithCache {
+            modifier.graphicsLayer().drawWithCache {
                 val bounds = size.toRect()
                 val layerPaint = Paint()
                 onDrawWithContent {
