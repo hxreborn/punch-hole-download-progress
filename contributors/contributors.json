@@ -2,8 +2,8 @@
   {
     "login": "hxreborn",
     "owner": true,
-    "added": 50122,
-    "removed": 24473,
+    "added": 50854,
+    "removed": 24549,
     "url": "https://github.com/hxreborn",
     "avatar": "avatars/hxreborn.webp"
   },
@@ -38,5 +38,13 @@
     "removed": 19,
     "url": "https://github.com/nymanyim",
     "avatar": "avatars/nymanyim.webp"
+  },
+  {
+    "login": "Cathgao",
+    "owner": false,
+    "added": 25,
+    "removed": 5,
+    "url": "https://github.com/Cathgao",
+    "avatar": "avatars/Cathgao.webp"
   }
 ]
