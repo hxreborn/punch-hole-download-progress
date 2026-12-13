@@ -30,8 +30,8 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
-import androidx.compose.ui.draw.rotate
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.res.stringResource
 import eu.hxreborn.phdp.R
@@ -182,7 +182,7 @@ private fun GroupRow(
             imageVector = Icons.Outlined.ExpandMore,
             contentDescription = null,
             tint = MaterialTheme.colorScheme.onSurfaceVariant,
-            modifier = Modifier.size(Tokens.ResultIconSize).rotate(chevronRotation),
+            modifier = Modifier.size(Tokens.ResultIconSize).graphicsLayer { rotationZ = chevronRotation },
         )
     }
 }
