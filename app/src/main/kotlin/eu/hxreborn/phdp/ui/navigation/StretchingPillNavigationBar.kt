@@ -12,8 +12,6 @@ import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
-import androidx.compose.foundation.layout.offset
-import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.layout.windowInsetsPadding
 import androidx.compose.foundation.selection.selectableGroup
 import androidx.compose.foundation.shape.RoundedCornerShape
@@ -27,8 +25,11 @@ import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.layout.layout
+import androidx.compose.ui.unit.Constraints
 import androidx.compose.ui.unit.Dp
-import androidx.compose.ui.unit.IntOffset
+import androidx.compose.ui.unit.constrainHeight
+import androidx.compose.ui.unit.constrainWidth
 import androidx.compose.ui.unit.dp
 import eu.hxreborn.phdp.ui.theme.Tokens
 import kotlinx.coroutines.launch
@@ -88,10 +89,15 @@ fun StretchingPillNavigationBar(
             Box(
                 modifier =
                     Modifier
-                        .offset { IntOffset(startEdge.value.roundToPx(), Tokens.NavBarPillTopOffset.roundToPx()) }
-                        .width((endEdge.value - startEdge.value).coerceAtLeast(0.dp))
-                        .height(Tokens.NavBarPillHeight)
-                        .background(color = pillColor, shape = RoundedCornerShape(50)),
+                        .layout { measurable, constraints ->
+                            val start = startEdge.value
+                            val width = constraints.constrainWidth((endEdge.value - start).coerceAtLeast(0.dp).roundToPx())
+                            val height = constraints.constrainHeight(Tokens.NavBarPillHeight.roundToPx())
+                            val placeable = measurable.measure(Constraints.fixed(width, height))
+                            layout(placeable.width, placeable.height) {
+                                placeable.placeRelative(start.roundToPx(), Tokens.NavBarPillTopOffset.roundToPx())
+                            }
+                        }.background(color = pillColor, shape = RoundedCornerShape(50)),
             )
 
             Row(
