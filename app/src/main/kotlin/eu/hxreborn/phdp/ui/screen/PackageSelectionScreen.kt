@@ -295,7 +295,7 @@ private fun AppListItem(
 ) {
     val context = LocalContext.current
     val haptics = LocalHapticFeedback.current
-    val iconSizePx = with(LocalDensity.current) { Tokens.AppIconSize.roundToPx() * 2 }
+    val iconSizePx = with(LocalDensity.current) { Tokens.AppIconSize.roundToPx() }
     val icon by produceState<ImageBitmap?>(initialValue = iconCache.get(app.packageName), key1 = app.packageName) {
         if (value != null) return@produceState
         value =
