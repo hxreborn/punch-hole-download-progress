@@ -31,7 +31,7 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
-import androidx.compose.ui.draw.drawWithContent
+import androidx.compose.ui.draw.drawWithCache
 import androidx.compose.ui.graphics.BlendMode
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
@@ -227,31 +227,35 @@ private fun Modifier.fadingEdges(
     fadeLength: Dp = Tokens.SpacingLg,
 ): Modifier =
     this
-        .graphicsLayer { compositingStrategy = CompositingStrategy.Offscreen }
-        .drawWithContent {
-            drawContent()
+        .graphicsLayer {
+            compositingStrategy =
+                if (scrollState.canScrollBackward || scrollState.canScrollForward) {
+                    CompositingStrategy.Offscreen
+                } else {
+                    CompositingStrategy.Auto
+                }
+        }.drawWithCache {
             val fadePx = fadeLength.toPx()
-            if (scrollState.canScrollBackward) {
-                drawRect(
-                    brush =
-                        Brush.verticalGradient(
-                            colors = listOf(Color.Transparent, Color.Black),
-                            startY = 0f,
-                            endY = fadePx,
-                        ),
-                    blendMode = BlendMode.DstIn,
+            val topBrush =
+                Brush.verticalGradient(
+                    colors = listOf(Color.Transparent, Color.Black),
+                    startY = 0f,
+                    endY = fadePx,
                 )
-            }
-            if (scrollState.canScrollForward) {
-                drawRect(
-                    brush =
-                        Brush.verticalGradient(
-                            colors = listOf(Color.Black, Color.Transparent),
-                            startY = size.height - fadePx,
-                            endY = size.height,
-                        ),
-                    blendMode = BlendMode.DstIn,
+            val bottomBrush =
+                Brush.verticalGradient(
+                    colors = listOf(Color.Black, Color.Transparent),
+                    startY = size.height - fadePx,
+                    endY = size.height,
                 )
+            onDrawWithContent {
+                drawContent()
+                if (scrollState.canScrollBackward) {
+                    drawRect(brush = topBrush, blendMode = BlendMode.DstIn)
+                }
+                if (scrollState.canScrollForward) {
+                    drawRect(brush = bottomBrush, blendMode = BlendMode.DstIn)
+                }
             }
         }
 
