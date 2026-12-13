@@ -38,7 +38,7 @@ def repo_slug():
 def request(url):
     headers = {"Accept": "application/vnd.github+json", "User-Agent": "update-contributors"}
     token = os.environ.get("GITHUB_TOKEN")
-    if token:
+    if token and url.startswith("https://api.github.com/"):
         headers["Authorization"] = f"Bearer {token}"
     return urllib.request.urlopen(urllib.request.Request(url, headers=headers), timeout=30)
 
