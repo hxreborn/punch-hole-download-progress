@@ -39,6 +39,8 @@ import eu.hxreborn.phdp.ui.navigation.Screen
 import eu.hxreborn.phdp.ui.navigation.bottomNavItems
 import eu.hxreborn.phdp.ui.navigation.rememberFloatingBarFullWidth
 import eu.hxreborn.phdp.ui.theme.Tokens
+import kotlinx.coroutines.flow.distinctUntilChanged
+import kotlinx.coroutines.flow.map
 import kotlin.math.roundToInt
 
 sealed class MenuAction {
@@ -48,6 +50,19 @@ sealed class MenuAction {
 
     data object Reset : MenuAction()
 }
+
+private data class RootState(
+    val loaded: Boolean,
+    val floatingNavBar: Boolean,
+    val hideNavBarOnScroll: Boolean,
+    val simulateButton: Boolean,
+)
+
+private fun SettingsUiState.toRootState(): RootState =
+    when (this) {
+        is SettingsUiState.Loading -> RootState(false, false, false, false)
+        is SettingsUiState.Success -> RootState(true, prefs.floatingNavBar, prefs.hideNavBarOnScroll, prefs.simulateButton)
+    }
 
 @OptIn(ExperimentalMaterial3ExpressiveApi::class)
 @Composable
@@ -59,18 +74,22 @@ fun PunchHoleProgressContent(
     val backStack = rememberNavBackStack(Screen.Design)
     val currentKey = backStack.lastOrNull() as? Screen
     val isTopLevel = bottomNavItems.any { it.key == currentKey }
-    val uiState by viewModel.uiState.collectAsStateWithLifecycle()
-    val prefs = (uiState as? SettingsUiState.Success)?.prefs
-    val floatingNavBar = prefs?.floatingNavBar ?: false
-    val hideNavBarOnScroll = prefs?.hideNavBarOnScroll ?: false
-    val simulateButton = prefs?.simulateButton ?: false
+    val rootSource =
+        remember(viewModel) {
+            viewModel.uiState.map { it.toRootState() }.distinctUntilChanged() to viewModel.uiState.value.toRootState()
+        }
+    val rootState by rootSource.first.collectAsStateWithLifecycle(rootSource.second)
+    val prefsLoaded = rootState.loaded
+    val floatingNavBar = rootState.floatingNavBar
+    val hideNavBarOnScroll = rootState.hideNavBarOnScroll
+    val simulateButton = rootState.simulateButton
     val simulating by viewModel.isSimulating.collectAsStateWithLifecycle()
     val haptics = LocalHapticFeedback.current
     var bottomBarHeight by remember { mutableIntStateOf(0) }
     val floatingBarWidth = rememberFloatingBarFullWidth(bottomNavItems)
     val fabSlot = rememberSimulateFabSlot(floatingNavBar, floatingBarWidth)
     var prefsSettled by remember { mutableStateOf(false) }
-    LaunchedEffect(prefs != null) { if (prefs != null) prefsSettled = true }
+    LaunchedEffect(prefsLoaded) { if (prefsLoaded) prefsSettled = true }
     val fabClearance by animateDpAsState(
         targetValue = if (simulateButton) fabSlot.clearance else 0.dp,
         animationSpec = if (prefsSettled) MaterialTheme.motionScheme.defaultSpatialSpec() else snap(),
@@ -137,7 +156,7 @@ fun PunchHoleProgressContent(
                 )
             }
         }
-        if (prefs != null) {
+        if (prefsLoaded) {
             SimulateFabOverlay(
                 visible = simulateButton,
                 topLevel = isTopLevel,

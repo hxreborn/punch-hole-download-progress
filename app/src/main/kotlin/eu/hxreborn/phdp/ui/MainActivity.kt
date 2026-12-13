@@ -22,6 +22,7 @@ import androidx.compose.material3.TextButton
 import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.hapticfeedback.HapticFeedbackType
@@ -42,10 +43,24 @@ import eu.hxreborn.phdp.util.HotReload
 import eu.hxreborn.phdp.util.RootUtils
 import io.github.libxposed.service.HotReloadResult
 import io.github.libxposed.service.XposedService
+import kotlinx.coroutines.flow.distinctUntilChanged
+import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.launch
 
 private val LIGHT_NAV_SCRIM = Color.argb(0xe6, 0xFF, 0xFF, 0xFF)
 private val DARK_NAV_SCRIM = Color.argb(0x80, 0x1b, 0x1b, 0x1b)
+
+private data class ThemeState(
+    val loaded: Boolean,
+    val darkThemeConfig: DarkThemeConfig,
+    val useDynamicColor: Boolean,
+)
+
+private fun SettingsUiState.toThemeState(): ThemeState =
+    when (this) {
+        is SettingsUiState.Loading -> ThemeState(false, DarkThemeConfig.FOLLOW_SYSTEM, true)
+        is SettingsUiState.Success -> ThemeState(true, prefs.darkThemeConfig, prefs.useDynamicColor)
+    }
 
 class MainActivity : ComponentActivity() {
     private val viewModel: SettingsViewModel by viewModels<SettingsViewModelImpl> { SettingsViewModelImpl.Factory }
@@ -57,23 +72,17 @@ class MainActivity : ComponentActivity() {
         super.onCreate(savedInstanceState)
 
         setContent {
-            val uiState by viewModel.uiState.collectAsStateWithLifecycle()
+            val themeSource =
+                remember(viewModel) {
+                    viewModel.uiState.map { it.toThemeState() }.distinctUntilChanged() to viewModel.uiState.value.toThemeState()
+                }
+            val themeState by themeSource.first.collectAsStateWithLifecycle(themeSource.second)
             var showRestartDialog by rememberSaveable { mutableStateOf(false) }
             var showResetDialog by rememberSaveable { mutableStateOf(false) }
             val haptics = LocalHapticFeedback.current
 
-            val (darkThemeConfig, useDynamicColor) =
-                when (uiState) {
-                    is SettingsUiState.Loading -> {
-                        DarkThemeConfig.FOLLOW_SYSTEM to true
-                    }
-
-                    is SettingsUiState.Success -> {
-                        val prefs = (uiState as SettingsUiState.Success).prefs
-                        prefs.darkThemeConfig to prefs.useDynamicColor
-                    }
-                }
-
+            val darkThemeConfig = themeState.darkThemeConfig
+            val useDynamicColor = themeState.useDynamicColor
             val darkTheme = darkThemeConfig.isDark()
             DisposableEffect(darkTheme) {
                 enableEdgeToEdge(
@@ -87,8 +96,7 @@ class MainActivity : ComponentActivity() {
                 darkThemeConfig = darkThemeConfig,
                 useDynamicColor = useDynamicColor,
             ) {
-                val state = uiState
-                if (state is SettingsUiState.Success) {
+                if (themeState.loaded) {
                     PunchHoleProgressContent(
                         viewModel = viewModel,
                         onMenuAction = { action ->
