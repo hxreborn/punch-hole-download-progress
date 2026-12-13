@@ -311,7 +311,7 @@ private fun AppIcon(
 private fun AppListItem(
     app: AppItem,
     isChecked: Boolean,
-    onCheckedChange: (Boolean) -> Unit,
+    onToggle: (String, Boolean) -> Unit,
     modifier: Modifier = Modifier,
 ) {
     val context = LocalContext.current
@@ -344,7 +344,7 @@ private fun AppListItem(
                         value = isChecked,
                         onValueChange = {
                             haptics.performToggle(it)
-                            onCheckedChange(it)
+                            onToggle(app.packageName, it)
                         },
                         role = Role.Checkbox,
                     ).padding(Tokens.PreferencePadding),
@@ -631,7 +631,7 @@ fun PackageSelectionScreen(
                         AppListItem(
                             app = app,
                             isChecked = app.packageName in prefsState.selectedPackages,
-                            onCheckedChange = { onToggle(app.packageName, it) },
+                            onToggle = onToggle,
                             modifier =
                                 Modifier.padding(
                                     horizontal = Tokens.SectionHorizontalMargin,
