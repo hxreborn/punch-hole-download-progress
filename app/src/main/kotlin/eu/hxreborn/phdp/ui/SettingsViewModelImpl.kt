@@ -28,6 +28,7 @@ import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.launch
+import kotlinx.coroutines.withContext
 import java.io.ByteArrayOutputStream
 import java.io.InputStream
 import java.time.Instant
@@ -214,10 +215,10 @@ class SettingsViewModelImpl(
         steps: suspend () -> Unit,
     ) {
         if (!simulating.compareAndSet(false, true)) return
-        viewModelScope.launch {
+        viewModelScope.launch(Dispatchers.IO) {
             try {
                 steps()
-                onFinished()
+                withContext(Dispatchers.Main) { onFinished() }
             } finally {
                 try {
                     savePref(Prefs.testProgress, -1)
