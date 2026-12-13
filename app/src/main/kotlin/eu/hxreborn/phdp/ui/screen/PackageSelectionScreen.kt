@@ -117,6 +117,7 @@ import kotlinx.coroutines.withContext
 private data class AppItem(
     val applicationInfo: ApplicationInfo,
     val label: String,
+    val sortKey: String,
     val packageName: String,
     val lastUpdateTime: Long,
     val isSystem: Boolean,
@@ -137,9 +138,11 @@ private suspend fun loadApps(pm: PackageManager): List<AppItem> =
                 .mapNotNull { pkg ->
                     val appInfo = pkg.applicationInfo ?: return@mapNotNull null
                     async {
+                        val label = appInfo.loadLabel(pm).toString()
                         AppItem(
                             applicationInfo = appInfo,
-                            label = appInfo.loadLabel(pm).toString(),
+                            label = label,
+                            sortKey = label.lowercase(),
                             packageName = pkg.packageName,
                             lastUpdateTime = pkg.lastUpdateTime,
                             isSystem = (appInfo.flags and ApplicationInfo.FLAG_SYSTEM) != 0,
@@ -516,7 +519,7 @@ fun PackageSelectionScreen(
             filteredApps.sortedWith(
                 compareByDescending<AppItem> {
                     it.packageName in initialSelectedPackages
-                }.thenBy { it.label.lowercase() },
+                }.thenBy { it.sortKey },
             )
         }
 
