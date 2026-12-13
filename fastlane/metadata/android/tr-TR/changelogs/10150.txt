@@ -1,0 +1,3 @@
+Farklı telefon modelleri için daha iyi destek
+- Renk seçicide ayarların yanlış varsayılan değerler göstermesi düzeltildi
+- Bazı cihazlarda hata animasyonu şekli düzeltildi

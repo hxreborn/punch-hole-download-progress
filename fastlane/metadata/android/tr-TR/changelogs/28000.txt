@@ -1,0 +1,2 @@
+Katlanabilir cihaz desteği eklendi: halka katlı ve açık ekranlarda ayrı konumlanıp boyutlanır, cihazı açıp kapadıkça otomatik geçiş yapar
+Çekirdek kitaplıklar ve bağımlılıklar güncellendi

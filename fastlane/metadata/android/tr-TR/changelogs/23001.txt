@@ -1,0 +1,3 @@
+Önbelleğe alınan simgelerle daha hızlı uygulama listesi yükleme
+Seçim değiştirirken daha akıcı uygulama seçimi
+Seçili uygulamalar temizlenirken ayarların sıfırlanması düzeltildi

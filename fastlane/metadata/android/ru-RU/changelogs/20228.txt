@@ -1,0 +1,4 @@
+Переход на libxposed API 101 (модель цепочки перехватчиков)
+Обновлены Gradle 9.4, AGP 9.1.0, Kotlin 2.3.10
+Зависимости libxposed перенесены из подмодулей в MavenCentral
+Обновлены activity-compose и material3

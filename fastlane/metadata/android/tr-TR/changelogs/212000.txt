@@ -1,0 +1,8 @@
+- Hakkında ekranına satır sayılı katkıda bulunanlar
+- Sabit genişlikli, daha ince yüzen çubuk
+- Tamamlanma ve hata efektleri için önizleme düğmesi
+- Halka, erişilebilirlik kaplamalarının altına çiziliyordu, düzeltildi (Android 12L+)
+- SystemUI durumu yokken sıcak yeniden yükleme başarı bildiriyordu, düzeltildi
+- SystemUI ek işlem çalıştırınca sıcak yeniden yükleme başarısızdı, düzeltildi
+- Etkilenen HyperOS cihazlarda indirmeler halkaya daha erken ulaşır
+- Kitaplıklar güncellendi

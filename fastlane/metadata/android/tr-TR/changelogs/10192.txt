@@ -1,0 +1,5 @@
+Android 9-11 için deneysel destek (API 28-30)
+Hap biçimli kamera delikleri için yol çizici eklendi
+Material You dinamik renkleriyle tema tercihi eklendi
+İlerleme metnine gölge katmanı eklendi
+Açılış ekranı artık sistem duvar kağıdı paletiyle eşleşiyor

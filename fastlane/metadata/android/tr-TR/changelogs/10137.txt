@@ -1,0 +1,4 @@
+Eliptik kamera delikleri için kalibrasyon ekranı eklendi
+- Halka konumu kaydırması (X/Y)
+- Halka ölçeği ayarı (genişlik/yükseklik)
+- İnce ayar için adım kontrolleri

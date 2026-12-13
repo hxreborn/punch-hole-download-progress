@@ -1,0 +1,1 @@
+Bazı cihazlarda halkanın daire yerine oval görünmesi düzeltildi

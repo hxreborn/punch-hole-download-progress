@@ -1,0 +1,4 @@
+ColorOS cihazlarda ayarları açarken oluşan çökme düzeltildi
+X ve Y kalibrasyon kaydırmaları artık ayrı ayrı sıfırlanıyor
+Ayarlarda daha akıcı geçişler
+İndirme bildirimi başına daha az yük

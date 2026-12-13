@@ -1,0 +1,5 @@
+Metin yerleşimi için kalibrasyon ekranları eklendi
+Metin etiketleri için yazı boyutu, kalın ve italik seçenekleri eklendi
+Hakkında bölümü eklendi
+Cihaz döndürüldüğünde halka konumunun kayması düzeltildi
+Kalibrasyon ekranları arasında geçerken oluşan titreme düzeltildi

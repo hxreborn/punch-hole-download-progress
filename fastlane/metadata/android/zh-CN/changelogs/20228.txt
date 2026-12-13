@@ -1,0 +1,4 @@
+迁移到 libxposed API 101（拦截器链模型）
+升级到 Gradle 9.4、AGP 9.1.0、Kotlin 2.3.10
+libxposed 依赖由子模块改为 MavenCentral
+更新 activity-compose 和 material3

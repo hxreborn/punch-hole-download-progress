@@ -1,0 +1,4 @@
+Material You renk eşleme ekranı.
+Ayarlanabilir parça sayısı ve boşluğu.
+Parlama efekti düğmesi.
+Salt okunur uzak tercihlerde tercih düzenleme düzeltildi.

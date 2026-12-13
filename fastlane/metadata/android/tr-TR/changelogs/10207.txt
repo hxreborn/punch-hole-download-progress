@@ -1,0 +1,3 @@
+Döndürmeye göre kalibrasyon: her ekran yönü kendi kaydırmalarını kaydeder.
+Dikey dosya adı metni seçeneği eklendi.
+Metin giriş alanları artık daha sade bir iletişim kutusu kullanıyor.

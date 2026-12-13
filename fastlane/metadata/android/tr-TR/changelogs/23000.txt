@@ -1,0 +1,7 @@
+İlerleme yumuşatma tercihi eklendi
+Hareketsizlikte gizleme tercihi eklendi
+Ayarlara hata ayıklama günlüğü düğmesi eklendi
+Ayarlara etkileyici hareket eklendi
+HEX girişli HSV renk seçici eklendi
+Pop animasyonu için kalibre edilmiş eksen düzeltildi
+Çince çeviriler eklendi

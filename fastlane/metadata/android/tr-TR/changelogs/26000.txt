@@ -1,0 +1,6 @@
+Halka için gradyan renk seçeneği eklendi
+Halka için döndürmeye göre konum kaydırması eklendi
+Yüzen gezinme çubuğunu kaydırırken otomatik gizleme seçeneği eklendi
+Yüzen gezinme çubuğu renkleri iyileştirildi
+Animasyonlar kapalıyken bitiş halkasının görünmemesi düzeltildi
+Çekirdek kitaplıklar ve bağımlılıklar güncellendi

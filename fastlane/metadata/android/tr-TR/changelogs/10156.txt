@@ -1,0 +1,1 @@
+F-Droid otomatik güncellemeleri için statik sürüm bilgisi eklendi

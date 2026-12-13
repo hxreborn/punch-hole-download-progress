@@ -1,0 +1,6 @@
+Uygulama simgesini başlatıcıdan gizleme seçeneği eklendi
+Android 11 ve altında yedekleme kuralları geri getirildi
+Açılış ekranı öznitelikleri API 31+ ile sınırlandırıldı
+Kullanılmayan metin kaynakları ve tema öğeleri temizlendi
+Eski bildirimlerde gereksiz ilerleme güncellemesi kaldırıldı
+Dahili temizlikler: ktx geçişleri, AGP 9.2, Kotlin 2.3.21

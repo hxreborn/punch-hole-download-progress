@@ -1,0 +1,1 @@
+Uygulama mağazalarından tamamlanan indirmelerde hata animasyonunun görünmesi düzeltildi

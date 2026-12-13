@@ -1,0 +1,8 @@
+- Duo Status Bar entegrasyonu: ilerleme Duo 1.4.3-beta.1+ ile Duo halkasına çizilir (Sistem > Entegrasyonlar)
+- Tamamlanma efekti ve titreşimin iki kez çalışması düzeltildi
+- Modül kapalıyken indirme takibi ve titreşim durur
+- İletişim kutuları, renk seçimi ve uygulama araması döndürmede korunur
+- Uygulamayı açmak halka önizlemesini tekrarlamaz
+- Sekmeler seçilene doğru kayar, çift dokunuş ekranı bir kez açar
+- Daha akıcı halka çizimi
+- Kitaplıklar güncellendi

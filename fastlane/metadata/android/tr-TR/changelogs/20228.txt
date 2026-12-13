@@ -1,0 +1,4 @@
+libxposed API 101'e geçildi (interceptor chain modeli)
+Gradle 9.4, AGP 9.1.0 ve Kotlin 2.3.10'a yükseltildi
+libxposed bağımlılıkları alt modüllerden MavenCentral'a taşındı
+activity-compose ve material3 güncellendi

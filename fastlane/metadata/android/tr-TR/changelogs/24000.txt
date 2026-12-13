@@ -1,0 +1,7 @@
+Android 15+ için halkaya HDR parlaklık düğmesi eklendi
+Öğe başına metin gölgesi ve kenarlık özelleştirmesi eklendi
+Kaplama öğeleri için öğe başına döndürme kilidi eklendi
+Rusça çeviri eklendi
+Tercihlerin değişiklikten sonra her zaman uygulanmaması düzeltildi
+Ayarlar yeniden açılınca kaydırıcıların eski değerleri göstermesi düzeltildi
+İndirmeler sırasında daha düşük CPU yükü ve ayar değişikliklerine daha hızlı tepki

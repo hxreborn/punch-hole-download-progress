@@ -1,0 +1,6 @@
+İndirme bitince yeni tamamlanma efektleri eklendi (Silme, Dönerek çıkış, Yanıp sönme, Süpürme, Gökkuşağı), hız, yoğunluk, tekrar ve ters çevirme kontrolleriyle
+Gezinme çubuğunu yüzdürme seçeneği eklendi
+HDR parlaklık yeni bir göstergeyle, daha fazla üreticide yeniden başlatma sonrası kalıcılıkla ve genel iyileştirmelerle yenilendi
+Ayar ekranları arasında daha akıcı kayma geçişleri
+Animasyon seçim iletişim kutularına açıklamalar eklendi
+Kaplama artık ekran büyütmeyi bozmuyor

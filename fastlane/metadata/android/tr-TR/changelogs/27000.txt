@@ -1,0 +1,3 @@
+Ayarları dışa ve içe aktarma eklendi, böylece kurulumunuzu yedekleyip sonra veya başka bir cihazda geri yükleyebilirsiniz
+Snackbar'ın gezinme çubuğuyla çakışması ve yuvarlak ayar satırlarıyla uyuşmaması düzeltildi
+Çekirdek kitaplıklar ve bağımlılıklar güncellendi

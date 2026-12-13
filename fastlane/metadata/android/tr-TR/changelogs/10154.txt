@@ -1,0 +1,2 @@
+Cromite tarayıcısı ve ADM indirme yöneticisi desteği eklendi
+Ayarlar ekranı kaydırma performansı iyileştirildi

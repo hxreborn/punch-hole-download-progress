@@ -1,0 +1,1 @@
+修复 Opera 等通过 RemoteViews 传递进度的应用不显示进度环的问题

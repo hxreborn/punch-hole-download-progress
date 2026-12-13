@@ -1,0 +1,1 @@
+Opera ve ilerlemeyi RemoteViews içinde kodlayan diğer uygulamalarda ilerleme halkasının görünmemesi düzeltildi

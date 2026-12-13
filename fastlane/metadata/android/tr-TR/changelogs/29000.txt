@@ -1,0 +1,6 @@
+Halkanın yanına isteğe bağlı hız etiketi eklendi: saniyede bit veya bayt olarak indirme hızı, kendi boyut, stil, gölge ve döndürmeye göre yerleşim ayarlarıyla
+Güncellenen modül, SystemUI'ı yeniden başlatmadan etkinleşsin diye Modülü yeniden yükle eylemi eklendi
+Her ayara simge, uzun listelere kaydırma çubuğu eklendi
+Arka plan halkası ve etiket seçenekleri yalnızca etkinken görünür
+Ayarlarda TalkBack desteği iyileştirildi
+Aynı uygulamadan iki indirmenin bazen tek sayılması düzeltildi

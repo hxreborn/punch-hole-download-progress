@@ -1,0 +1,3 @@
+Yeni uygulama seçim ekranı
+Birden fazla indirmede ilerleme hesabı düzeltildi
+Bazı cihazlarda geri çağrı kaydı düzeltildi

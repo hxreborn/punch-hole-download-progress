@@ -1,0 +1,10 @@
+- Tam değişiklik günlüğüyle Hakkında ekranı
+- Modülün SystemUI'da çalıştığını gösteren durum kartı
+- Düğme ve seçimlere dokunsal geri bildirim
+- Onay iletişim kutularına simge
+- Tek seçimli ayarlar bağlı düğme satırı oldu
+- Modülü yeniden yükle, Sıcak yeniden yükleme oldu
+- Çubuk simgeleri ve açılış ekranı uygulama temasını yok sayıyordu, düzeltildi
+- Büyük yazı boyutunda sekme etiketlerinin kayması düzeltildi
+- Özel hazır ayar çipi kaldırıldı
+- Kitaplıklar güncellendi
