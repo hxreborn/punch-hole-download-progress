@@ -130,7 +130,7 @@ private data class AppLoadState(
 @SuppressLint("QueryPermissionsNeeded")
 private suspend fun loadApps(pm: PackageManager): List<AppItem> =
     withContext(Dispatchers.IO) {
-        val packages = pm.getInstalledPackages(PackageManager.GET_META_DATA)
+        val packages = pm.getInstalledPackages(0)
 
         coroutineScope {
             packages
@@ -151,14 +151,32 @@ private suspend fun loadApps(pm: PackageManager): List<AppItem> =
 
 private val iconCache = android.util.LruCache<String, ImageBitmap>(200)
 
+private var cachedApps: List<AppItem>? = null
+
+private fun List<AppItem>.sameAs(other: List<AppItem>): Boolean =
+    size == other.size &&
+        indices.all { index ->
+            val a = this[index]
+            val b = other[index]
+            a.packageName == b.packageName &&
+                a.label == b.label &&
+                a.lastUpdateTime == b.lastUpdateTime &&
+                a.isSystem == b.isSystem
+        }
+
 @Composable
 private fun rememberInstalledApps(): AppLoadState {
     val context = LocalContext.current
     val pm = context.packageManager
 
-    return produceState(initialValue = AppLoadState(emptyList(), isLoading = true)) {
-        val apps = loadApps(pm)
-        value = AppLoadState(apps, isLoading = false)
+    return produceState(
+        initialValue = cachedApps?.let { AppLoadState(it, isLoading = false) } ?: AppLoadState(emptyList(), isLoading = true),
+    ) {
+        val fresh = loadApps(pm)
+        cachedApps = fresh
+        if (value.isLoading || !value.apps.sameAs(fresh)) {
+            value = AppLoadState(fresh, isLoading = false)
+        }
     }.value
 }
 
