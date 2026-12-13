@@ -33,6 +33,8 @@ private const val STATUS_BAR = "com.android.systemui.statusbar.phone.StatusBar"
 private const val NOTIF_COLLECTION =
     "com.android.systemui.statusbar.notification.collection.NotifCollection"
 private const val NOTIFICATION_LISTENER = "com.android.systemui.statusbar.NotificationListener"
+private const val MIUI_NOTIFICATION_LISTENER =
+    "com.android.systemui.statusbar.notification.MiuiNotificationListener"
 private const val REMOVE_TIMEOUT_MS = 1000L
 internal const val SAVED_CONTEXT = "context"
 
@@ -68,18 +70,36 @@ object SystemUIHook {
     private fun hookNotificationListener(classLoader: ClassLoader) {
         val targetClass =
             runCatching { classLoader.loadClass(NOTIFICATION_LISTENER) }
-                .onFailure {
-                    log("load failed pkg=$SYSTEMUI_PKG class=$NOTIFICATION_LISTENER", it)
+                .recoverCatching {
+                    classLoader.loadClass(MIUI_NOTIFICATION_LISTENER)
+                }.onFailure {
+                    log(
+                        "load failed pkg=$SYSTEMUI_PKG class=NotificationListener|MiuiNotificationListener",
+                        it,
+                    )
                 }.getOrNull() ?: return
 
-        targetClass.declaredMethods.filter { it.name == "onNotificationPosted" }.forEach { method ->
+        val className = targetClass.simpleName
+        val methods =
+            runCatching { targetClass.declaredMethods.filter { it.name == "onNotificationPosted" } }
+                .onFailure {
+                    log(
+                        "lookup failed pkg=$SYSTEMUI_PKG class=$className method=onNotificationPosted",
+                        it,
+                    )
+                }.getOrNull() ?: return
+        if (methods.isEmpty()) {
+            log("lookup failed pkg=$SYSTEMUI_PKG class=$className method=onNotificationPosted")
+            return
+        }
+        methods.forEach { method ->
             runHookCatching {
                 module.hook(method).intercept(notificationAddHooker)
             }.onSuccess {
-                log("hooked notif-post pkg=$SYSTEMUI_PKG class=NotificationListener")
+                log("hooked notif-post pkg=$SYSTEMUI_PKG class=$className")
             }.onFailure {
                 log(
-                    "hook failed pkg=$SYSTEMUI_PKG class=NotificationListener method=${method.name}",
+                    "hook failed pkg=$SYSTEMUI_PKG class=$className method=${method.name}",
                     it,
                 )
             }
