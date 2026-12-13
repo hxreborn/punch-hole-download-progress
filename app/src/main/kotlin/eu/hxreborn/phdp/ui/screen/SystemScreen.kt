@@ -230,6 +230,19 @@ fun SystemScreen(
                                         },
                                     )
                                 },
+                            ),
+                    )
+                }
+
+                preferenceCategory(
+                    key = "system_navigation_header",
+                    title = { Text(stringResource(R.string.group_navigation_bar)) },
+                )
+
+                item(key = "system_navigation_section") {
+                    SectionCard(
+                        items =
+                            listOfNotNull(
                                 {
                                     TogglePreferenceWithIcon(
                                         value = prefsState.floatingNavBar,

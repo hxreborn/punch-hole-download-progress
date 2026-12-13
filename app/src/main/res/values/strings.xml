@@ -106,6 +106,7 @@
     <string name="group_indicators">Indicators</string>
     <string name="group_feedback">Feedback</string>
     <string name="group_app_theme">App theme</string>
+    <string name="group_navigation_bar">Navigation bar</string>
     <string name="group_power">Power</string>
     <string name="group_diagnostics">Diagnostics</string>
     <string name="group_about">About</string>

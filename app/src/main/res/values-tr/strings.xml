@@ -54,6 +54,7 @@
     <string name="group_indicators">Göstergeler</string>
     <string name="group_feedback">Geri bildirim</string>
     <string name="group_app_theme">Uygulama teması</string>
+    <string name="group_navigation_bar">Gezinme çubuğu</string>
     <string name="group_power">Güç</string>
     <string name="group_diagnostics">Teşhis</string>
     <string name="group_about">Hakkında</string>

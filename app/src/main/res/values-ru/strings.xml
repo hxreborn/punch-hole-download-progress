@@ -54,6 +54,7 @@
     <string name="group_indicators">Индикаторы</string>
     <string name="group_feedback">Обратная связь</string>
     <string name="group_app_theme">Тема приложения</string>
+    <string name="group_navigation_bar">Панель навигации</string>
     <string name="group_power">Мощность</string>
     <string name="group_diagnostics">Диагностика</string>
     <string name="group_about">О приложении</string>

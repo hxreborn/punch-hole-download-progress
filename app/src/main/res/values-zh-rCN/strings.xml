@@ -42,6 +42,7 @@
     <string name="group_indicators">数字角标</string>
     <string name="group_feedback">反馈</string>
     <string name="group_app_theme">应用主题</string>
+    <string name="group_navigation_bar">导航栏</string>
     <string name="group_power">电源</string>
     <string name="group_diagnostics">诊断</string>
     <string name="group_about">关于</string>
