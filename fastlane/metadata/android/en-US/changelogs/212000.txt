@@ -1,5 +1,7 @@
 - Added contributors to the About screen with their added and removed lines
+- Slimmer floating navigation bar that keeps its width when you switch tabs
 - Fixed the ring drawing under accessibility overlays such as island apps (Android 12L and newer)
 - Fixed hot reload reporting success when SystemUI state was missing
+- Fixed hot reload failing when SystemUI runs extra processes
 - Downloads reach the ring sooner on affected HyperOS devices
 - Updated core libraries and dependencies
