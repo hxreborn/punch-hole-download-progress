@@ -62,6 +62,7 @@ import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.Immutable
 import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.State
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.produceState
@@ -71,11 +72,14 @@ import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.drawWithCache
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.ImageBitmap
+import androidx.compose.ui.graphics.Shape
 import androidx.compose.ui.graphics.asImageBitmap
+import androidx.compose.ui.graphics.drawOutline
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.LocalHapticFeedback
@@ -351,9 +355,9 @@ private fun AppListItem(
 }
 
 @Composable
-private fun ShimmerListItem(modifier: Modifier = Modifier) {
+private fun rememberShimmerTranslate(): State<Float> {
     val transition = rememberInfiniteTransition(label = "shimmer")
-    val translateAnim by transition.animateFloat(
+    return transition.animateFloat(
         initialValue = 0f,
         targetValue = 1000f,
         animationSpec =
@@ -363,15 +367,37 @@ private fun ShimmerListItem(modifier: Modifier = Modifier) {
             ),
         label = "shimmer_translate",
     )
+}
 
+private fun Modifier.shimmerBackground(
+    shape: Shape,
+    baseColor: Color,
+    highlightColor: Color,
+    translate: () -> Float,
+): Modifier =
+    drawWithCache {
+        val outline = shape.createOutline(size, layoutDirection, this)
+        onDrawBehind {
+            val offset = translate()
+            drawOutline(
+                outline = outline,
+                brush =
+                    Brush.linearGradient(
+                        colors = listOf(baseColor, highlightColor, baseColor),
+                        start = Offset(offset - 500f, 0f),
+                        end = Offset(offset, 0f),
+                    ),
+            )
+        }
+    }
+
+@Composable
+private fun ShimmerListItem(
+    translate: () -> Float,
+    modifier: Modifier = Modifier,
+) {
     val baseColor = MaterialTheme.colorScheme.surfaceContainerHighest
     val highlightColor = MaterialTheme.colorScheme.surfaceContainerHigh
-    val shimmerBrush =
-        Brush.linearGradient(
-            colors = listOf(baseColor, highlightColor, baseColor),
-            start = Offset(translateAnim - 500f, 0f),
-            end = Offset(translateAnim, 0f),
-        )
 
     Surface(
         modifier = modifier.fillMaxWidth(),
@@ -383,7 +409,11 @@ private fun ShimmerListItem(modifier: Modifier = Modifier) {
             verticalAlignment = Alignment.CenterVertically,
         ) {
             Box(
-                modifier = Modifier.size(Tokens.AppIconSize).background(shimmerBrush, RoundedCornerShape(Tokens.AppIconCornerRadius)),
+                modifier =
+                    Modifier
+                        .size(
+                            Tokens.AppIconSize,
+                        ).shimmerBackground(RoundedCornerShape(Tokens.AppIconCornerRadius), baseColor, highlightColor, translate),
             )
             Spacer(modifier = Modifier.width(Tokens.PreferenceHorizontalSpacing))
             Column(modifier = Modifier.weight(1f)) {
@@ -392,7 +422,7 @@ private fun ShimmerListItem(modifier: Modifier = Modifier) {
                         Modifier
                             .fillMaxWidth(0.6f)
                             .height(Tokens.SkeletonTitleHeight)
-                            .background(shimmerBrush, RoundedCornerShape(Tokens.SmallCornerRadius)),
+                            .shimmerBackground(RoundedCornerShape(Tokens.SmallCornerRadius), baseColor, highlightColor, translate),
                 )
                 Spacer(modifier = Modifier.height(Tokens.SpacingSm))
                 Box(
@@ -400,12 +430,16 @@ private fun ShimmerListItem(modifier: Modifier = Modifier) {
                         Modifier
                             .fillMaxWidth(0.8f)
                             .height(Tokens.SkeletonSubtitleHeight)
-                            .background(shimmerBrush, RoundedCornerShape(Tokens.SmallCornerRadius)),
+                            .shimmerBackground(RoundedCornerShape(Tokens.SmallCornerRadius), baseColor, highlightColor, translate),
                 )
             }
             Spacer(modifier = Modifier.width(Tokens.PreferenceHorizontalSpacing))
             Box(
-                modifier = Modifier.size(Tokens.CheckboxSize).background(shimmerBrush, RoundedCornerShape(Tokens.SmallCornerRadius)),
+                modifier =
+                    Modifier
+                        .size(
+                            Tokens.CheckboxSize,
+                        ).shimmerBackground(RoundedCornerShape(Tokens.SmallCornerRadius), baseColor, highlightColor, translate),
             )
         }
     }
@@ -428,6 +462,8 @@ fun PackageSelectionScreen(
     var showHelpDialog by rememberSaveable { mutableStateOf(false) }
     val initialSelectedPackages = remember { prefsState.selectedPackages }
     val appState = rememberInstalledApps()
+    val shimmerTranslate = if (appState.isLoading) rememberShimmerTranslate() else null
+    val shimmerOffset: () -> Float = remember(shimmerTranslate) { { shimmerTranslate?.value ?: 0f } }
 
     val snackbarHostState = remember { SnackbarHostState() }
     val scope = rememberCoroutineScope()
@@ -524,6 +560,7 @@ fun PackageSelectionScreen(
                 appState.isLoading -> {
                     items(Tokens.SHIMMER_PLACEHOLDER_COUNT) {
                         ShimmerListItem(
+                            translate = shimmerOffset,
                             modifier =
                                 Modifier.padding(
                                     horizontal = Tokens.SectionHorizontalMargin,
