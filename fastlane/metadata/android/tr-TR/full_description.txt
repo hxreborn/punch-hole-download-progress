@@ -1,0 +1,5 @@
+<p>İndirme ilerlemesini kamera deliğinin etrafında animasyonlu bir halka olarak gösteren Xposed modülü.</p>
+
+<p>Sistemin indirme bildirimlerini yakalar ve ayarlanabilir renkler, animasyonlar ve dokunsal geri bildirimle gösterir. Etkin indirmeler için kuyruk sayacı, cihazın ne kadar hızlı veri aldığını gösteren isteğe bağlı hız etiketi, pil tasarrufu modunu dikkate alan çizim, metin ve sayaç kaydırmaları için her ekran döndürmesine (0°/90°/180°/270°) özel kalibrasyon ve yatay modda isteğe bağlı dikey dosya adı metni desteklenir.</p>
+
+<p>Android 9+, Vector 2.1 veya daha yenisi gibi libxposed API 101 destekleyen bir Xposed yöneticisi ve Pixel/AOSP tabanlı bir ROM gerekir (diğer ROM'larda beklendiği gibi çalışmayabilir).</p>
