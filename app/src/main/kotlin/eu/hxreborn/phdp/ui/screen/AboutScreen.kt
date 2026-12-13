@@ -62,6 +62,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.graphics.vector.ImageVector
+import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.LocalWindowInfo
@@ -131,9 +132,10 @@ fun AboutScreen(
     contributorsViewModel: ContributorsViewModel = viewModel(factory = ContributorsViewModel.Factory),
 ) {
     val context = LocalContext.current
+    val locale = LocalConfiguration.current.locales[0]
     val contributors by contributorsViewModel.contributors.collectAsStateWithLifecycle()
     val status by viewModel.moduleStatus.collectAsStateWithLifecycle()
-    val releases = remember(context) { loadReleases(context.assets) }
+    val releases = remember(context, locale) { loadReleases(context.assets, locale) }
     val currentRelease = releases.firstOrNull { it.versionCode == BuildConfig.VERSION_CODE } ?: releases.firstOrNull()
     var showWhatsNew by rememberSaveable { mutableStateOf(false) }
     val sheetState = rememberModalBottomSheetState(skipPartiallyExpanded = true)

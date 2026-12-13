@@ -124,22 +124,27 @@ kotlin {
 
 abstract class CopyChangelogs : DefaultTask() {
     @get:InputDirectory
-    abstract val changelogs: DirectoryProperty
+    @get:PathSensitive(PathSensitivity.RELATIVE)
+    abstract val metadata: DirectoryProperty
 
     @get:OutputDirectory
     abstract val assets: DirectoryProperty
 
     @TaskAction
     fun copy() {
-        val target = assets.get().dir("changelogs").asFile
         assets.get().asFile.deleteRecursively()
-        changelogs.get().asFile.copyRecursively(target)
+        metadata.get().asFile.listFiles { file -> file.isDirectory }.orEmpty().forEach { locale ->
+            val source = locale.resolve("changelogs")
+            if (!source.isDirectory) return@forEach
+            val target = assets.get().dir("changelogs").asFile
+            source.copyRecursively(if (locale.name == "en-US") target else target.resolve(locale.name))
+        }
     }
 }
 
 val copyChangelogs =
     tasks.register<CopyChangelogs>("copyChangelogs") {
-        changelogs.set(rootProject.layout.projectDirectory.dir("fastlane/metadata/android/en-US/changelogs"))
+        metadata.set(rootProject.layout.projectDirectory.dir("fastlane/metadata/android"))
     }
 
 androidComponents {

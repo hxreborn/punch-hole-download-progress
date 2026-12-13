@@ -4,6 +4,7 @@ import org.junit.Assert.assertEquals
 import org.junit.Assert.assertNull
 import org.junit.Test
 import java.time.LocalDate
+import java.util.Locale
 
 class ChangelogTest {
     @Test
@@ -61,5 +62,60 @@ class ChangelogTest {
             )
         assertEquals(listOf("Added a status card", "Fixed tab labels"), release.entries)
         assertNull(release.releasedOn)
+    }
+
+    private val folders = listOf("en-US", "ru-RU", "tr-TR", "zh-CN")
+
+    @Test
+    fun `matches an exact language and country folder`() {
+        assertEquals("ru-RU", matchChangelogFolder(Locale.forLanguageTag("ru-RU"), folders))
+        assertEquals("zh-CN", matchChangelogFolder(Locale.forLanguageTag("zh-CN"), folders))
+    }
+
+    @Test
+    fun `matches a folder by language when the country differs`() {
+        assertEquals("ru-RU", matchChangelogFolder(Locale.forLanguageTag("ru-UA"), folders))
+        assertEquals("tr-TR", matchChangelogFolder(Locale.forLanguageTag("tr"), folders))
+        assertEquals(
+            "ru-RU",
+            matchChangelogFolder(Locale.forLanguageTag("ru-RU"), listOf("ru-UA", "ru-RU")),
+        )
+    }
+
+    @Test
+    fun `matches simplified chinese to zh-CN`() {
+        listOf("zh", "zh-Hans", "zh-SG", "zh-Hans-CN", "zh-Hans-TW").forEach { tag ->
+            assertEquals(tag, "zh-CN", matchChangelogFolder(Locale.forLanguageTag(tag), folders))
+        }
+    }
+
+    @Test
+    fun `never matches traditional chinese to zh-CN`() {
+        listOf("zh-TW", "zh-HK", "zh-Hant", "zh-Hant-CN", "zh-Hant-TW").forEach { tag ->
+            assertNull(tag, matchChangelogFolder(Locale.forLanguageTag(tag), folders))
+        }
+    }
+
+    @Test
+    fun `finds no folder for an untranslated language`() {
+        assertNull(matchChangelogFolder(Locale.forLanguageTag("de-DE"), folders))
+        assertNull(matchChangelogFolder(Locale.ENGLISH, listOf("ru-RU")))
+    }
+
+    @Test
+    fun `uses the translated file when it exists`() {
+        assertEquals(
+            "changelogs/ru-RU/212000.txt",
+            changelogPath("212000.txt", "ru-RU", setOf("212000.txt")),
+        )
+    }
+
+    @Test
+    fun `falls back to english for a version without a translation`() {
+        assertEquals(
+            "changelogs/211000.txt",
+            changelogPath("211000.txt", "ru-RU", setOf("212000.txt")),
+        )
+        assertEquals("changelogs/212000.txt", changelogPath("212000.txt", null, emptySet()))
     }
 }

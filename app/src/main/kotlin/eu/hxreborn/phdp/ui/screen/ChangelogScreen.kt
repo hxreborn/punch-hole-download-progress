@@ -75,7 +75,8 @@ fun ChangelogScreen(
     bottomNavPadding: Dp = 0.dp,
 ) {
     val context = LocalContext.current
-    val releases = remember(context) { loadReleases(context.assets) }
+    val locale = LocalConfiguration.current.locales[0]
+    val releases = remember(context, locale) { loadReleases(context.assets, locale) }
     val listState = rememberLazyListState()
     val scope = rememberCoroutineScope()
     val canScrollUp by remember { derivedStateOf { listState.canScrollBackward } }

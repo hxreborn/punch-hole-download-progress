@@ -2,6 +2,7 @@ package eu.hxreborn.phdp.about
 
 import android.content.res.AssetManager
 import java.time.LocalDate
+import java.util.Locale
 
 data class Release(
     val versionCode: Int,
@@ -60,7 +61,36 @@ fun parseReleaseDates(text: String): Map<String, LocalDate> =
             tag.removePrefix("v") to parsed
         }.toMap()
 
-fun loadReleases(assets: AssetManager): List<Release> {
+fun matchChangelogFolder(
+    locale: Locale,
+    folders: Collection<String>,
+): String? {
+    if (locale.language == "zh") {
+        val simplified =
+            locale.script == "Hans" ||
+                (locale.script.isEmpty() && locale.country in setOf("CN", "SG", ""))
+        return "zh-CN".takeIf { simplified && it in folders }
+    }
+    val exact = "${locale.language}-${locale.country}"
+    if (exact in folders) return exact
+    return folders.sorted().firstOrNull { it.substringBefore('-') == locale.language }
+}
+
+fun changelogPath(
+    file: String,
+    folder: String?,
+    translated: Collection<String>,
+): String =
+    if (folder != null && file in translated) {
+        "$CHANGELOG_DIR/$folder/$file"
+    } else {
+        "$CHANGELOG_DIR/$file"
+    }
+
+fun loadReleases(
+    assets: AssetManager,
+    locale: Locale,
+): List<Release> {
     val dates =
         runCatching {
             assets
@@ -69,12 +99,14 @@ fun loadReleases(assets: AssetManager): List<Release> {
                 ).bufferedReader()
                 .use { parseReleaseDates(it.readText()) }
         }.getOrDefault(emptyMap())
-    return assets
-        .list(CHANGELOG_DIR)
-        .orEmpty()
+    val entries = assets.list(CHANGELOG_DIR).orEmpty()
+    val folder = matchChangelogFolder(locale, entries.filterNot { it.endsWith(".txt") })
+    val translated = folder?.let { assets.list("$CHANGELOG_DIR/$it").orEmpty().toSet() }.orEmpty()
+    return entries
         .mapNotNull { file ->
             val code = file.removeSuffix(".txt").toIntOrNull() ?: return@mapNotNull null
-            val text = assets.open("$CHANGELOG_DIR/$file").bufferedReader().use { it.readText() }
+            val path = changelogPath(file, folder, translated)
+            val text = assets.open(path).bufferedReader().use { it.readText() }
             val name = versionNameOf(code)
             Release(code, name, parseEntries(text), dates[name])
         }.sortedByDescending { it.versionCode }
