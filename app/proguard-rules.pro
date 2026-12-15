@@ -40,3 +40,7 @@
 # Obfuscation
 -repackageclasses
 -allowaccessmodification
+
+-keepclassmembers,allowobfuscation,allowshrinking class kotlinx.coroutines.flow.FlowKt__LimitKt {
+    *** emitAbort$FlowKt__LimitKt(...);
+}
