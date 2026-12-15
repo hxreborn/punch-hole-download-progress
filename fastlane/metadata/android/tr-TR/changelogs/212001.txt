@@ -1,0 +1,8 @@
+- Hakkında ekranına satır sayılı katkıda bulunanlar
+- Sabit genişlikli, daha ince yüzen çubuk
+- Tamamlanma ve hata efektleri için önizleme düğmesi
+- Halka, erişilebilirlik kaplamalarının altına çiziliyordu, düzeltildi (Android 12L+)
+- SystemUI durumu eksikken veya ek işlemlerde sıcak yeniden yükleme düzeltildi
+- Etkilenen HyperOS cihazlarda indirmeler halkaya daha erken ulaşır
+- F-Droid derlemeleri artık resmi APK ile aynı
+- Kitaplıklar güncellendi

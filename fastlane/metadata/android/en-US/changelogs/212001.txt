@@ -1,0 +1,8 @@
+- Added contributors with line counts to the About screen
+- Slimmer floating navigation bar with a fixed width
+- Added a preview button for the completion and failure effects
+- Fixed the ring drawing under accessibility overlays (Android 12L+)
+- Fixed hot reload with missing SystemUI state or extra processes
+- Downloads reach the ring sooner on affected HyperOS devices
+- F-Droid builds now match the official APK
+- Updated core libraries and dependencies
