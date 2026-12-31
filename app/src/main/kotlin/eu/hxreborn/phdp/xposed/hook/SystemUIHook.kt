@@ -282,7 +282,10 @@ object SystemUIHook {
             log("duo mode callback enabled=$enabled ctxPkg=${systemUIContext?.packageName}")
             applyDuoMode(enabled)
         }
-        IndicatorState.onPrefsChanged = { DuoDownloadPublisher.refresh() }
+        IndicatorState.onPrefsChanged = {
+            if (IndicatorState.duoStatusBarMode) DuoDownloadPublisher.refresh()
+            onView { applyPrefs() }
+        }
         IndicatorState.onClearDownloadsTriggered = { DownloadProgressHook.clearActiveDownloads() }
         IndicatorState.onPersistentPreviewChanged = { enabled ->
             if (IndicatorState.duoStatusBarMode) {

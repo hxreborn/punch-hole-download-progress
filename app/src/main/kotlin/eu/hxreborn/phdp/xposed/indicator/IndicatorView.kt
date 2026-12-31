@@ -37,7 +37,6 @@ import eu.hxreborn.phdp.prefs.RotationSlot
 import eu.hxreborn.phdp.util.accessibleField
 import eu.hxreborn.phdp.util.log
 import eu.hxreborn.phdp.util.logDebug
-import eu.hxreborn.phdp.xposed.hook.DuoDownloadPublisher
 import eu.hxreborn.phdp.xposed.hook.IndicatorState
 import eu.hxreborn.phdp.xposed.hook.NetworkSpeedMonitor
 import eu.hxreborn.phdp.xposed.hook.SystemUIHook
@@ -317,18 +316,15 @@ class IndicatorView(
         log("IndicatorView: constructor called")
         updatePaintFromPrefs()
         updateRenderer()
+    }
 
-        IndicatorState.onPrefsChanged = {
-            if (IndicatorState.duoStatusBarMode) DuoDownloadPublisher.refresh()
-            post {
-                logDebug { "IndicatorView: prefs changed, updating..." }
-                updatePaintFromPrefs()
-                updateRenderer()
-                recalculateScaledPath()
-                smoothProgress = applyEasing(progress, IndicatorState.progressEasing)
-                invalidate()
-            }
-        }
+    fun applyPrefs() {
+        logDebug { "IndicatorView: prefs changed, updating..." }
+        updatePaintFromPrefs()
+        updateRenderer()
+        recalculateScaledPath()
+        smoothProgress = applyEasing(progress, IndicatorState.progressEasing)
+        invalidate()
     }
 
     @SuppressLint("DiscouragedApi")
@@ -599,11 +595,6 @@ class IndicatorView(
         pendingFinishRunnable = null
         removeCallbacks(burnInHideRunnable)
         iconPainter.recycle()
-        IndicatorState.onPrefsChanged = null
-        IndicatorState.onTestProgressChanged = null
-        IndicatorState.onTestErrorChanged = null
-        IndicatorState.onPreviewTriggered = null
-        IndicatorState.onGeometryPreviewTriggered = null
         IndicatorState.onHdrConfigChanged = null
         SystemUIHook.detach()
     }

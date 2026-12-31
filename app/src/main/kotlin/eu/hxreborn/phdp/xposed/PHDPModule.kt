@@ -29,7 +29,13 @@ class PHDPModule : XposedModule() {
     }
 
     override fun onPackageReady(param: PackageReadyParam) {
-        if (param.packageName != SYSTEMUI_PACKAGE || !param.isFirstPackage || !isMainProcess) return
+        if (param.packageName != SYSTEMUI_PACKAGE ||
+            !param.isFirstPackage ||
+            !isMainProcess ||
+            SystemUIHook.isAttached()
+        ) {
+            return
+        }
 
         log("Device: ${Build.MANUFACTURER} ${Build.MODEL} (SDK ${Build.VERSION.SDK_INT})")
         IndicatorState.init(this)
