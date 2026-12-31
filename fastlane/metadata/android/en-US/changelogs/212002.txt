@@ -1,0 +1,1 @@
+- Fixed the ring ignoring color and other setting changes on Vector until hot reload

@@ -1,0 +1,1 @@
+- Vector'da renk ve diğer ayar değişiklikleri sıcak yeniden yüklemeye kadar halkaya yansımıyordu, düzeltildi
